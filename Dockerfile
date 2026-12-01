@@ -53,8 +53,16 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # AtomicParsley for tagging, ffmpeg for media probing. zenity gives FileBot a
 # file dialog that needs no JavaFX. MediaInfo comes from MediaArea's own
 # repository because FileBot 5.3 needs 26.05 or newer, ahead of Ubuntu's.
+#
+# The upgrade takes the fixes Ubuntu and Docker have published since
+# LinuxServer built the base. Its edits to package config files such as
+# sudoers are kept, and xvfb is held because the base replaces its Xvfb with
+# a patched build that an upgraded package would overwrite.
 RUN set -eux; \
     apt-get update; \
+    apt-mark hold xvfb; \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         openjdk-21-jre libjna-java \
         libchromaprint-tools \
