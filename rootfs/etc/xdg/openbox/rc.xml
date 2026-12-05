@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Read by the Selkies window manager, which takes the first rule that matches a
+  window. It maximises FileBot's main window by itself and leaves dialogs alone,
+  but zenity's file dialog comes up as a top-level window of its own and would
+  fill the screen too. The main window loses its title bar, since the browser
+  tab already names it; dialogs keep theirs so they can be moved and closed.
+-->
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <applications>
+    <application class="zenity">
+      <maximized>no</maximized>
+      <size><width>1100</width><height>700</height></size>
+      <position force="yes"><x>center</x><y>center</y></position>
+    </application>
+    <application class="net-filebot-Main" type="normal">
+      <decor>no</decor>
+    </application>
+  </applications>
+</openbox_config>

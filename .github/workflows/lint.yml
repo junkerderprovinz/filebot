@@ -37,7 +37,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y shellcheck
           # All shell scripts shipped in the image: *.sh, the extensionless
-          # s6-rc.d service scripts (run), the openbox autostart and the
+          # s6-rc.d service scripts (run), the autostart and the
           # filebot wrapper in /usr/local/bin. Shebangs are honored; the
           # with-contenv scripts carry a "shellcheck shell=bash" directive.
           SCRIPTS=$(find rootfs -type f \( -name '*.sh' -o -name 'run' -o -name 'autostart' -o -path 'rootfs/usr/local/bin/*' \))

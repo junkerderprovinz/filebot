@@ -1,6 +1,6 @@
 #!/usr/bin/with-contenv bash
 # shellcheck shell=bash
-# Seeds the openbox session and FileBot's data folder, and activates a license
+# Seeds the session and FileBot's data folder, and activates a license
 # file the user dropped into the appdata folder.
 set -e
 

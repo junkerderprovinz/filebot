@@ -13,7 +13,7 @@
 # ubunturesolute is Ubuntu 26.04, the release the official FileBot images are
 # built on, so the package set below matches theirs.
 # renovate: datasource=docker depName=ghcr.io/linuxserver/baseimage-selkies
-ARG BASE_TAG=ubunturesolute@sha256:d4ae325a438128738bfb058ef4f8e9b08ff11233e450944c40c6de23d317b7c7
+ARG BASE_TAG=ubunturesolute@sha256:0875db2b19baa803ea53826a3d30ea34787b410ba21e8734a0de4467b697aa1f
 FROM ghcr.io/linuxserver/baseimage-selkies:${BASE_TAG}
 
 LABEL maintainer="junkerderprovinz"
@@ -26,18 +26,21 @@ LABEL org.opencontainers.image.vendor="junkerderprovinz"
 # TITLE feeds the PWA manifest; SELKIES_UI_TITLE is the visible tab/sidebar
 # title of the Selkies web client. Selkies will not start with basic auth on and
 # no password, so SELKIES_ENABLE_BASIC_AUTH=false keeps the no-login default;
-# the base's nginx still enforces HTTP basic auth once a real
-# CUSTOM_USER/PASSWORD is set.
+# Selkies still asks for HTTP basic auth once a real CUSTOM_USER/PASSWORD is
+# set.
 #
-# RESTART_APP=true turns on the base image's svc-watchdog, which runs the
-# openbox autostart again whenever the application disappears; otherwise
-# closing FileBot leaves an empty black desktop until the container restarts.
-# The watchdog finds the process by matching the autostart command line, which
-# is why rootfs/defaults/autostart does not `exec` the launch.
+# RESTART_APP=true has the Selkies window manager run the autostart again once
+# FileBot has exited; otherwise closing it leaves an empty black screen until
+# the container restarts. The image runs FileBot alone, so
+# SELKIES_SESSION_SWITCH takes the switch to the Selkies desktop shell out of
+# the window menus. SELKIES_APP_LOGS keeps FileBot's error output in the
+# container log, where the base would discard it.
 ENV TITLE="FileBot" \
     SELKIES_UI_TITLE="FileBot" \
     SELKIES_ENABLE_BASIC_AUTH="false" \
     RESTART_APP="true" \
+    SELKIES_SESSION_SWITCH="false" \
+    SELKIES_APP_LOGS="true" \
     FILEBOT_THEME="Darcula"
 
 # Swing ignores the X DPI that Selkies raises for a HiDPI browser while the
@@ -56,11 +59,9 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 #
 # The upgrade takes the fixes Ubuntu and Docker have published since
 # LinuxServer built the base. Its edits to package config files such as
-# sudoers are kept, and xvfb is held because the base replaces its Xvfb with
-# a patched build that an upgraded package would overwrite.
+# sudoers are kept.
 RUN set -eux; \
     apt-get update; \
-    apt-mark hold xvfb; \
     DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
         -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -89,33 +90,15 @@ RUN set -eux; \
 
 COPY rootfs/ /
 
-# rootfs/ ships svc-xorg/dependencies.d/init-dpi so the DPI oneshot settles
-# the DPI before Xvfb starts. If a base bump renamed that service, the COPY
-# above would create /etc/s6-overlay/s6-rc.d/svc-xorg as a service directory
-# with a dependency and no `type` file, s6-rc-compile would abort and every
-# container exit at boot while the build stayed green. Checking for the base's
-# own `type` file turns that into a build error instead.
+# rootfs/ ships svc-selkies/dependencies.d/init-dpi so the DPI oneshot settles
+# the DPI before Selkies starts the display. If a base bump renamed that
+# service, the COPY above would create /etc/s6-overlay/s6-rc.d/svc-selkies as a
+# service directory with a dependency and no `type` file, s6-rc-compile would
+# abort and every container exit at boot while the build stayed green.
+# Checking for the base's own `type` file turns that into a build error instead.
 RUN set -eux; \
-    t=/etc/s6-overlay/s6-rc.d/svc-xorg/type; \
-    [ -f "$t" ] || { echo "ERROR: $t missing, the selkies base renamed or dropped svc-xorg; re-point rootfs/etc/s6-overlay/s6-rc.d/svc-xorg/dependencies.d/init-dpi at the new service"; exit 1; }
-
-# The base's openbox maximises every window, which suits the main window but
-# blows FileBot's dialogs and the zenity file dialog up to full screen. A later
-# rule wins in openbox, so these go after the base's catch-all. The main window
-# also loses its title bar, since the browser tab already names it; dialogs
-# keep theirs so they can be moved and closed.
-RUN set -eux; \
-    rc=/etc/xdg/openbox/rc.xml; \
-    grep -q '<application class="\*"><maximized>yes</maximized></application>' "$rc"; \
-    sed -i 's|</applications>|  <application type="dialog"><maximized>no</maximized></application>\n  <application class="zenity"><maximized>no</maximized><size><width>1100</width><height>700</height></size><position force="yes"><x>center</x><y>center</y></position></application>\n  <application class="net-filebot-Main" type="normal"><decor>no</decor></application>\n</applications>|' "$rc"
-
-# The base serves the web client without a cache header, so browsers keep the
-# page for days and show a black "connecting" screen while the container is
-# stopped. no-cache makes every load ask the container first.
-RUN set -eux; \
-    conf=/defaults/default.conf; \
-    grep -q 'location SUBFOLDER {' "$conf"; \
-    sed -i 's|^\( *\)location SUBFOLDER {|&\n\1  add_header Cache-Control "no-cache" always;|' "$conf"
+    t=/etc/s6-overlay/s6-rc.d/svc-selkies/type; \
+    [ -f "$t" ] || { echo "ERROR: $t missing, the selkies base renamed or dropped svc-selkies; re-point rootfs/etc/s6-overlay/s6-rc.d/svc-selkies/dependencies.d/init-dpi at the new service"; exit 1; }
 
 # Init-log banner: single source at .github/assets/banner-raw.txt (CR stripped
 # so a Windows checkout can't break it). Also blank the base's own adduser
@@ -133,8 +116,7 @@ RUN chmod +x /usr/local/bin/print-banner.sh \
              /etc/s6-overlay/s6-rc.d/init-filebot/run \
              /etc/s6-overlay/s6-rc.d/svc-filebot-ready/run \
              /etc/s6-overlay/s6-rc.d/svc-filebot-amc/run \
-             /defaults/autostart \
-             /defaults/startwm.sh
+             /defaults/autostart
 
 EXPOSE 3001
 VOLUME /config
