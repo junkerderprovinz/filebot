@@ -13,12 +13,6 @@ set_env XDG_CONFIG_HOME  "/config/.config"
 set_env XDG_DATA_HOME    "/config/.local/share"
 set_env XDG_CACHE_HOME   "/config/.cache"
 
-# init-selkies-config copies the autostart only on first run, so it is copied
-# again on every start to carry an image update's launch command.
-mkdir -p /config/.config/openbox
-cp -af /defaults/autostart /config/.config/openbox/autostart
-chmod 0755 /config/.config/openbox/autostart
-
 APP_DATA=/config/filebot
 mkdir -p "${APP_DATA}" /config/.config /config/.local/share /config/.cache
 
@@ -35,6 +29,15 @@ if [[ ! -f "${gtk_settings}" ]]; then
 fi
 
 chown -R abc:abc "${APP_DATA}" /config/.config /config/.local /config/.cache 2>/dev/null || true
+
+# init-selkies-config copies the autostart only on first run, so it is copied
+# again on every start to carry an image update's launch command. It stays
+# owned by root, as the base leaves it under RESTART_APP, so the session user
+# cannot swap the program the window manager keeps restarting.
+mkdir -p /config/.config/openbox
+cp -f /defaults/autostart /config/.config/openbox/autostart
+chown root:root /config/.config/openbox/autostart
+chmod 0755 /config/.config/openbox/autostart
 
 # A license.txt placed next to the filebot folder is activated once and then
 # renamed, so a key that is already active is not sent to FileBot's server on
