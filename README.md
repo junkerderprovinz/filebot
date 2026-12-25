@@ -81,15 +81,19 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 <p><a id="3-what-it-looks-like" href="#3-what-it-looks-like"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/3-what-it-looks-like-dark.svg"><img src=".github/assets/sections/3-what-it-looks-like.svg" alt="3. What it looks like" width="100%"></picture></a></p>
 
-<p align="center">
-  <img src=".github/assets/screenshots/filebot-1.png" alt="FileBot's Rename panel in a browser window: six badly named episode files on the left, matched to their proper titles from TheMovieDB on the right" width="100%">
-  <br><em>Six messy file names matched against TheMovieDB, one click before they are renamed</em>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-1-light.png" alt="The Rename panel of FileBot with 17 messy movie file names on the left and their matched names with the year on the right" width="100%"></picture></p>
 
-<p align="center">
-  <img src=".github/assets/screenshots/filebot-2.png" alt="FileBot's Episodes panel listing every episode of a series with season, number and title" width="100%">
-  <br><em>The Episodes panel looks up a whole series, season by season</em>
-</p>
+### Messy names in, tidy names out
+
+FileBot looks up your movies on TheMovieDB and shows the new names next to the old ones. Nothing is renamed until you click.
+
+<br>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-2-light.png" alt="The Episodes panel of FileBot with the numbered episode titles of the series One Step Beyond" width="100%"></picture></p>
+
+### A whole series, looked up at once
+
+Type in a show and the Episodes panel lists every season with its titles. Copy the list or save it as a file.
 
 <br>
 
