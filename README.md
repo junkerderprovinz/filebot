@@ -81,19 +81,17 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 <p><a id="3-what-it-looks-like" href="#3-what-it-looks-like"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/3-what-it-looks-like-dark.svg"><img src=".github/assets/sections/3-what-it-looks-like.svg" alt="3. What it looks like" width="100%"></picture></a></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-1-light.png" alt="The Rename panel of FileBot with 17 messy movie file names on the left and their matched names with the year on the right" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-1-light.png" alt="The Rename panel of FileBot with 17 messy movie file names on the left and their matched names with the year on the right" width="100%"></picture><br>
+  FileBot looks up your movies on TheMovieDB and shows the new names next to the old ones.
+</p>
 
-### Messy names in, tidy names out
+<br><br>
 
-FileBot looks up your movies on TheMovieDB and shows the new names next to the old ones. Nothing is renamed until you click.
-
-<br>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-2-light.png" alt="The Episodes panel of FileBot with the numbered episode titles of the series One Step Beyond" width="100%"></picture></p>
-
-### A whole series, looked up at once
-
-Type in a show and the Episodes panel lists every season with its titles. Copy the list or save it as a file.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/filebot/main/.github/assets/screenshots/filebot-2-light.png" alt="The Episodes panel of FileBot with the numbered episode titles of the series One Step Beyond" width="100%"></picture><br>
+  Type in a show and the Episodes panel lists every season with its titles.
+</p>
 
 <br>
 
