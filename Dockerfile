@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #
-# FileBot for Unraid on LinuxServer.io's baseimage-selkies: the FileBot desktop
+# FileBot on LinuxServer.io's baseimage-selkies: the FileBot desktop
 # app streamed to the browser as H.264 video.
 #
 # FileBot is commercial software. The image installs it unmodified from the
@@ -18,7 +18,7 @@ FROM ghcr.io/linuxserver/baseimage-selkies:${BASE_TAG}
 
 LABEL maintainer="junkerderprovinz"
 LABEL org.opencontainers.image.title="filebot"
-LABEL org.opencontainers.image.description="FileBot for Unraid with a Selkies web desktop: rename movies, shows and music in your browser, no VNC client"
+LABEL org.opencontainers.image.description="FileBot in your browser via Selkies: rename movies, shows and music, no VNC client."
 LABEL org.opencontainers.image.source="https://github.com/junkerderprovinz/filebot"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 LABEL org.opencontainers.image.vendor="junkerderprovinz"

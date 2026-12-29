@@ -353,5 +353,5 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ vars.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}
-          short-description: "FileBot for Unraid, in your browser via Selkies: rename movies, shows and music, no VNC client."
+          short-description: "FileBot in your browser via Selkies: rename movies, shows and music, no VNC client."
           enable-url-completion: true
